@@ -1,16 +1,14 @@
-{ config, pkgs, pythonPkgs, ... }:
+{ config, lib, pkgs, pythonPkgs, ... }:
 
 let
   dotfiles = "${config.home.homeDirectory}/.dotfiles";
-  # Python 3.15's package closure still has compatibility failures in Nixpkgs
-  # (including dill and parso). Keep the current 3.14 patch release for now.
+  # datasets depends on dill, whose function serialization fails on Python 3.15.
+  # Keep the ML stack on 3.14; use `nix develop .#python315` to try 3.15.
   python = pythonPkgs.python314;
 
 in
 
 {
-  home.username = "jianhual";
-  home.homeDirectory = "/Users/jianhual";
   home.stateVersion = "24.11";
   home.packages = with pkgs; [
     # cli i use constantly
@@ -48,6 +46,11 @@ in
     ]))
     # the font everything renders in
     nerd-fonts.hack
+  ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+    claude-code
+    codex
+    wl-clipboard
+    xclip
   ];
   fonts.fontconfig.enable = true;
   home.sessionVariables.EDITOR = "nvim";
@@ -75,7 +78,11 @@ in
     envExtra = ''
       export PATH="$HOME/.local/bin:$PATH"
     '';
-    initExtra = ''
+    initContent = ''
+      if [ "''${HERDR_ENV:-}" = 1 ] && [ -n "''${HERDR_PANE_ID:-}" ] && command -v herdr >/dev/null; then
+        herdr pane rename "$HERDR_PANE_ID" "$HERDR_PANE_ID" >/dev/null
+      fi
+
       bindkey '^f' autosuggest-accept
       eval "$(${pkgs.coreutils}/bin/dircolors -b)"
       alias ls='${pkgs.coreutils}/bin/ls --color=auto'
@@ -92,6 +99,7 @@ in
     };
   };
 
+  programs.git.enable = true;
   programs.git.settings.user = {
     name = "haglis";
     email = "lvjianhua@gmail.com";

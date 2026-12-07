@@ -6,11 +6,11 @@
       "custom_name": null,
       "identity_cwd": "/Users/jianhual",
       "public_pane_numbers": {
-        "3": 1,
-        "1": 2,
-        "4": 4,
-        "2": 5,
-        "5": 6
+        "5": 6,
+        "2": 1,
+        "4": 5,
+        "3": 4,
+        "1": 2
       },
       "next_public_pane_number": 9,
       "public_tab_numbers": [
@@ -24,7 +24,7 @@
           "layout": {
             "Split": {
               "direction": "Horizontal",
-              "ratio": 0.5,
+              "ratio": 0.4675768,
               "first": {
                 "Split": {
                   "direction": "Vertical",
@@ -61,10 +61,10 @@
                 "value": "/Users/jianhual/.omp/agent/sessions/--private-tmp--/2026-11-12T14-06-57-280Z_01a1d015-4500-77a1-ae9f-b5e35dbe139f.jsonl"
               }
             },
-            "3": {
+            "2": {
               "cwd": "/Users/jianhual"
             },
-            "4": {
+            "3": {
               "cwd": "/Users/jianhual",
               "agent_session": {
                 "source": "herdr:hermes",
@@ -73,13 +73,13 @@
                 "value": "local-70ec10661634e84434228cfc44c345f9b9df7cafcf6d256a7dc716bcff047615"
               }
             },
-            "2": {
-              "cwd": "/Users/jianhual/github/dotfiles"
+            "4": {
+              "cwd": "/Users/jianhual/ws/src/maxtext"
             }
           },
           "zoomed": false,
-          "focused": 2,
-          "root_pane": 3
+          "focused": 1,
+          "root_pane": 2
         },
         {
           "custom_name": null,
@@ -99,68 +99,115 @@
       "active_tab": 0
     },
     {
-      "id": "wE",
-      "custom_name": null,
-      "identity_cwd": "/Users/jianhual",
-      "public_pane_numbers": {
-        "6": 1
-      },
-      "next_public_pane_number": 2,
-      "public_tab_numbers": [
-        1
-      ],
-      "next_public_tab_number": 2,
-      "tabs": [
-        {
-          "custom_name": null,
-          "layout": {
-            "Pane": 6
-          },
-          "panes": {
-            "6": {
-              "cwd": "/Users/jianhual"
-            }
-          },
-          "zoomed": false,
-          "focused": 6,
-          "root_pane": 6
-        }
-      ],
-      "active_tab": 0
-    },
-    {
       "id": "wF",
       "custom_name": null,
       "identity_cwd": "/Users/jianhual",
       "public_pane_numbers": {
-        "7": 1
+        "12": 6,
+        "8": 2,
+        "11": 5,
+        "15": 9,
+        "7": 1,
+        "9": 3
       },
-      "next_public_pane_number": 2,
+      "next_public_pane_number": 10,
       "public_tab_numbers": [
-        1
+        1,
+        2
       ],
-      "next_public_tab_number": 2,
+      "next_public_tab_number": 3,
       "tabs": [
         {
           "custom_name": null,
           "layout": {
-            "Pane": 7
+            "Split": {
+              "direction": "Vertical",
+              "ratio": 0.5,
+              "first": {
+                "Split": {
+                  "direction": "Horizontal",
+                  "ratio": 0.5,
+                  "first": {
+                    "Pane": 7
+                  },
+                  "second": {
+                    "Pane": 9
+                  }
+                }
+              },
+              "second": {
+                "Split": {
+                  "direction": "Horizontal",
+                  "ratio": 0.5,
+                  "first": {
+                    "Pane": 8
+                  },
+                  "second": {
+                    "Pane": 15
+                  }
+                }
+              }
+            }
           },
           "panes": {
+            "8": {
+              "cwd": "/Users/jianhual/ws/src/github/dotfiles",
+              "label": "wF:p2"
+            },
+            "15": {
+              "cwd": "/Users/jianhual/ws/src/github/dotfiles",
+              "label": "wF:p9"
+            },
             "7": {
+              "cwd": "/Users/jianhual",
+              "label": "wF:p1",
+              "agent_session": {
+                "source": "herdr:codex",
+                "agent": "codex",
+                "kind": "id",
+                "value": "01a22435-e871-7043-bf55-bef839b8f621"
+              }
+            },
+            "9": {
               "cwd": "/Users/jianhual"
             }
           },
           "zoomed": false,
-          "focused": 7,
+          "focused": 15,
           "root_pane": 7
+        },
+        {
+          "custom_name": null,
+          "layout": {
+            "Split": {
+              "direction": "Horizontal",
+              "ratio": 0.5,
+              "first": {
+                "Pane": 11
+              },
+              "second": {
+                "Pane": 12
+              }
+            }
+          },
+          "panes": {
+            "11": {
+              "cwd": "/Users/jianhual"
+            },
+            "12": {
+              "cwd": "/Users/jianhual"
+            }
+          },
+          "zoomed": false,
+          "focused": 12,
+          "root_pane": 11
         }
       ],
       "active_tab": 0
     }
   ],
-  "active": 0,
-  "selected": 0,
+  "active": 1,
+  "selected": 1,
   "sidebar_width": null,
   "sidebar_section_split": null,
   "collapsed_space_keys": []

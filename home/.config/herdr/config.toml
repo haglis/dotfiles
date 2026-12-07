@@ -14,7 +14,9 @@ goto             = "prefix+g"
 copy_mode  = "prefix+y"  # herdr's copy-mode
 
 [ui]
+sidebar_collapsed_mode = "hidden"
 agent_panel_sort = "priority"
+pane_borders = "always"
 
 show_agent_labels_on_pane_borders = true
 [theme]
