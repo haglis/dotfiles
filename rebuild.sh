@@ -21,11 +21,18 @@ link_repo() {
 
 case "$(uname -s)" in
   Darwin)
+    system_flake="path:$DIR#darwinConfigurations.mac.system"
     if [[ "$mode" == --build ]]; then
-      exec nix build "path:$DIR#darwinConfigurations.mac.system" --no-link
+      exec nix build "$system_flake" --no-link
+    fi
+    darwin_rebuild=/run/current-system/sw/bin/darwin-rebuild
+    if [[ ! -x "$darwin_rebuild" ]]; then
+      # Bootstrap from the pinned configuration when nix-darwin isn't active.
+      system_path="$(nix build "$system_flake" --no-link --print-out-paths)"
+      darwin_rebuild="$system_path/sw/bin/darwin-rebuild"
     fi
     link_repo
-    exec sudo /run/current-system/sw/bin/darwin-rebuild switch --flake "path:$DIR#mac"
+    exec sudo "$darwin_rebuild" switch --flake "path:$DIR#mac"
     ;;
   Linux)
     if [[ "$(id -u)" == 0 ]]; then

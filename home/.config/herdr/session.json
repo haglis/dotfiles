@@ -6,10 +6,10 @@
       "custom_name": null,
       "identity_cwd": "/Users/jianhual",
       "public_pane_numbers": {
-        "5": 6,
-        "2": 1,
-        "4": 5,
         "3": 4,
+        "4": 5,
+        "2": 1,
+        "5": 6,
         "1": 2
       },
       "next_public_pane_number": 9,
@@ -52,14 +52,8 @@
             }
           },
           "panes": {
-            "1": {
-              "cwd": "/Users/jianhual",
-              "agent_session": {
-                "source": "herdr:omp",
-                "agent": "omp",
-                "kind": "path",
-                "value": "/Users/jianhual/.omp/agent/sessions/--private-tmp--/2026-11-12T14-06-57-280Z_01a1d015-4500-77a1-ae9f-b5e35dbe139f.jsonl"
-              }
+            "4": {
+              "cwd": "/Users/jianhual/ws/src/maxtext"
             },
             "2": {
               "cwd": "/Users/jianhual"
@@ -73,8 +67,14 @@
                 "value": "local-70ec10661634e84434228cfc44c345f9b9df7cafcf6d256a7dc716bcff047615"
               }
             },
-            "4": {
-              "cwd": "/Users/jianhual/ws/src/maxtext"
+            "1": {
+              "cwd": "/Users/jianhual",
+              "agent_session": {
+                "source": "herdr:omp",
+                "agent": "omp",
+                "kind": "path",
+                "value": "/Users/jianhual/.omp/agent/sessions/--private-tmp--/2026-11-12T14-06-57-280Z_01a1d015-4500-77a1-ae9f-b5e35dbe139f.jsonl"
+              }
             }
           },
           "zoomed": false,
@@ -103,12 +103,12 @@
       "custom_name": null,
       "identity_cwd": "/Users/jianhual",
       "public_pane_numbers": {
+        "9": 3,
         "12": 6,
-        "8": 2,
         "11": 5,
-        "15": 9,
         "7": 1,
-        "9": 3
+        "8": 2,
+        "15": 9
       },
       "next_public_pane_number": 10,
       "public_tab_numbers": [
@@ -150,13 +150,16 @@
             }
           },
           "panes": {
+            "15": {
+              "cwd": "/Users/jianhual/ws/src/github/dotfiles",
+              "label": "wF:p9"
+            },
             "8": {
               "cwd": "/Users/jianhual/ws/src/github/dotfiles",
               "label": "wF:p2"
             },
-            "15": {
-              "cwd": "/Users/jianhual/ws/src/github/dotfiles",
-              "label": "wF:p9"
+            "9": {
+              "cwd": "/Users/jianhual"
             },
             "7": {
               "cwd": "/Users/jianhual",
@@ -167,9 +170,6 @@
                 "kind": "id",
                 "value": "01a22435-e871-7043-bf55-bef839b8f621"
               }
-            },
-            "9": {
-              "cwd": "/Users/jianhual"
             }
           },
           "zoomed": false,
@@ -191,10 +191,10 @@
             }
           },
           "panes": {
-            "11": {
+            "12": {
               "cwd": "/Users/jianhual"
             },
-            "12": {
+            "11": {
               "cwd": "/Users/jianhual"
             }
           },
