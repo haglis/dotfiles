@@ -8,7 +8,7 @@ it does not require NixOS or manage your machine's system services.
 
 ## Apply
 
-Install Nix with flakes enabled first, then clone this repository anywhere:
+Clone this repository anywhere. On Linux, install Nix with flakes enabled first.
 
 ```sh
 git clone <your-repository-url> ~/src/dotfiles
@@ -17,7 +17,10 @@ cd ~/src/dotfiles
 ./rebuild.sh          # Build and activate.
 ```
 
-On macOS, this applies the existing `mac` nix-darwin configuration as before.
+On macOS, the script installs multi-user Nix if needed and bootstraps nix-darwin
+from the pinned flake. The `mac` configuration targets Apple Silicon and the
+`jianhual` account. The first run needs internet access and administrator
+credentials. Build-only mode can also install Nix if it is missing.
 On Linux (x86_64 or ARM64), it detects your login username and `$HOME`, builds
 with the pinned Linux package source, and activates only your user environment.
 Run it as your normal user, without sudo. The first Nix installation may require

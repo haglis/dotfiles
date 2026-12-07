@@ -19,16 +19,43 @@ link_repo() {
   fi
 }
 
+find_nix() {
+  command -v nix >/dev/null 2>&1 && return 0
+  local nix_bin
+  for nix_bin in /nix/var/nix/profiles/default/bin "$HOME/.nix-profile/bin"; do
+    if [[ -x "$nix_bin/nix" ]]; then
+      export PATH="$nix_bin:$PATH"
+      return 0
+    fi
+  done
+  return 1
+}
+
+install_nix() (
+  installer="$(mktemp)"
+  trap 'rm -f "$installer"' EXIT
+  curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 \
+    --output "$installer" https://nixos.org/nix/install
+  sh "$installer" --daemon
+)
+
 case "$(uname -s)" in
   Darwin)
+    if ! find_nix; then
+      install_nix
+      if ! find_nix; then
+        echo "The Nix installer finished, but nix could not be found." >&2
+        exit 1
+      fi
+    fi
     system_flake="path:$DIR#darwinConfigurations.mac.system"
     if [[ "$mode" == --build ]]; then
-      exec nix build "$system_flake" --no-link
+      exec nix --extra-experimental-features 'nix-command flakes' build "$system_flake" --no-link
     fi
     darwin_rebuild=/run/current-system/sw/bin/darwin-rebuild
     if [[ ! -x "$darwin_rebuild" ]]; then
       # Bootstrap from the pinned configuration when nix-darwin isn't active.
-      system_path="$(nix build "$system_flake" --no-link --print-out-paths)"
+      system_path="$(nix --extra-experimental-features 'nix-command flakes' build "$system_flake" --no-link --print-out-paths)"
       darwin_rebuild="$system_path/sw/bin/darwin-rebuild"
     fi
     link_repo
